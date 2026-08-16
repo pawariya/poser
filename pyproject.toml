@@ -1,0 +1,24 @@
+[project]
+name = "poser"
+version = "0.1.0"
+description = "An agent that verifies its own tool executions and flags hallucinated actions."
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain-anthropic>=0.3.0",
+    "langchain-core>=0.3.0",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "flask>=3.0",
+]
+
+[project.scripts]
+poser = "poser.cli:main"
+poser-web = "poser.web.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

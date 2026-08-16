@@ -1,0 +1,157 @@
+:root {
+  --bg: #0c0c16;
+  --cream: #fbf6d9;
+  --cream-ink: #23212f;
+  --maroon: #a30e46;
+  --maroon-dark: #820b38;
+  --ok: #4fbf7f;
+  --warn: #e0546b;
+  --corrected: #e0a339;
+  --muted: #8a8a9a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: #eee;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6vw;
+  min-height: 100vh;
+  padding: 6vh 6vw;
+  flex-wrap: wrap;
+}
+
+.output-panel {
+  max-width: 420px;
+  flex: 1 1 320px;
+}
+
+.output-line {
+  font-size: 1.4rem;
+  margin: 0 0 0.6rem 0;
+  color: #f4f4f4;
+}
+
+.notif-line {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.notif-line.ok {
+  color: var(--ok);
+}
+
+.notif-line.warn {
+  color: var(--warn);
+}
+
+.notif-line.corrected {
+  color: var(--corrected);
+}
+
+.detail-line {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #c8c8d4;
+}
+
+.detail-line ul {
+  margin: 0.3rem 0;
+  padding-left: 1.1rem;
+}
+
+.detail-line .attempted {
+  font-style: italic;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin: 0.2rem 0 0.7rem 0;
+}
+
+.prompt-card {
+  background: var(--cream);
+  color: var(--cream-ink);
+  border-radius: 28px;
+  width: 380px;
+  max-width: 90vw;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.prompt-card__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.prompt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prompt-list li {
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: background 0.15s ease;
+}
+
+.prompt-list li:hover {
+  background: rgba(163, 14, 70, 0.08);
+}
+
+.prompt-list li.selected {
+  background: rgba(163, 14, 70, 0.15);
+  border-color: var(--maroon);
+  font-weight: 600;
+}
+
+.run-button {
+  background: var(--maroon);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.run-button:hover:not(:disabled) {
+  background: var(--maroon-dark);
+}
+
+.run-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.run-button.running {
+  opacity: 0.7;
+  cursor: wait;
+}
