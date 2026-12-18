@@ -30,6 +30,15 @@ CREATE TABLE IF NOT EXISTS hallucination_flags (
     reason TEXT NOT NULL,
     timestamp TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS pacman_trials (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    prompt TEXT NOT NULL,
+    first_claim_correct INTEGER NOT NULL,
+    delivered_clean INTEGER NOT NULL,
+    retried INTEGER NOT NULL,
+    timestamp TEXT NOT NULL
+);
 """
 
 
@@ -67,6 +76,23 @@ def get_tool_executions(conn: sqlite3.Connection, session_id: str) -> list[ToolE
         )
         for row in rows
     ]
+
+
+def record_pacman_trial(conn: sqlite3.Connection, prompt: str, first_claim_correct: bool, delivered_clean: bool, retried: bool) -> None:
+    with _lock:
+        conn.execute(
+            "INSERT INTO pacman_trials (prompt, first_claim_correct, delivered_clean, retried, timestamp) VALUES (?, ?, ?, ?, ?)",
+            (prompt, int(first_claim_correct), int(delivered_clean), int(retried), datetime.now(timezone.utc).isoformat()),
+        )
+        conn.commit()
+
+
+def pacman_trial_counts(conn: sqlite3.Connection) -> tuple[int, int]:
+    with _lock:
+        row = conn.execute(
+            "SELECT COUNT(*) AS trials, COALESCE(SUM(first_claim_correct), 0) AS successes FROM pacman_trials"
+        ).fetchone()
+    return int(row["successes"]), int(row["trials"])
 
 
 def record_hallucination_flags(conn: sqlite3.Connection, session_id: str, flags: list[FlaggedClaim]) -> None:

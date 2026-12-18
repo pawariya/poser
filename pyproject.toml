@@ -15,6 +15,7 @@ dependencies = [
 [project.scripts]
 poser = "poser.cli:main"
 poser-web = "poser.web.app:main"
+poser-pacman = "poser.pacman_cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]

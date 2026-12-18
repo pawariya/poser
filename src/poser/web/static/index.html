@@ -2,24 +2,57 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>POSER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="page">
-    <div class="output-panel">
-      <p id="output-line" class="output-line">output something here</p>
-      <p id="notif-line" class="notif-line">little notification if it went well or not here</p>
-      <div id="detail-line" class="detail-line"></div>
-    </div>
-
-    <div class="prompt-card">
-      <h2 class="prompt-card__title">prompt list<br />where user can<br />scroll goes here</h2>
-      <ul id="prompt-list" class="prompt-list"></ul>
-      <button id="run-button" class="run-button" disabled>press here to enter prompt</button>
-    </div>
+  <div class="floaters" aria-hidden="true">
+    <span class="floater floater-1"></span>
+    <span class="floater floater-2"></span>
+    <span class="floater floater-3"></span>
+    <span class="floater floater-4"></span>
+    <span class="floater floater-5"></span>
+    <span class="floater floater-6"></span>
   </div>
+  <main class="page">
+    <header class="mast">
+      <p class="kicker">POSER</p>
+      <h1>An agent can claim it did something it never did.</h1>
+      <p class="lede">POSER does not take that claim on faith. It keeps a record of what actually happened, compares the claim with that record, and withholds the sentence if they do not match. You only see an answer that survived the check.</p>
+    </header>
 
+    <div class="columns">
+      <section class="panel">
+        <p class="kicker">Examples</p>
+        <h2>Scripted requests</h2>
+        <p class="panel-copy">Each row is a finished task the agent claims it completed. Some are true. Some invent an action, so you can see the check catch it.</p>
+        <ul id="prompt-list" class="prompt-list"></ul>
+        <button id="run-button" class="run-button" type="button" disabled>Run example</button>
+      </section>
+
+      <section class="panel">
+        <p class="kicker">Pacman</p>
+        <h2>Change the game</h2>
+        <p class="panel-copy">A change is made only when you ask for a movement change, such as stopping Pacman from turning. That edit is applied to a copy, then the movement tests are the record. Any other sentence does not change the game. It only checks whether the current movement tests still pass. If the claim and the tests disagree, the claim is withheld, and the game window opens so you can see the board.</p>
+        <label class="field-label" for="pacman-prompt">What should change?</label>
+        <input id="pacman-prompt" class="pacman-prompt" type="text" placeholder="Make Pacman stop turning" />
+        <button id="pacman-button" class="run-button" type="button">Check this change</button>
+      </section>
+    </div>
+
+    <section class="result" aria-live="polite">
+      <p class="kicker">Verification</p>
+      <p id="output-line" class="output-line">Run an example, or ask for a Pacman change. The check shows up here.</p>
+      <p id="notif-line" class="notif-line"></p>
+      <div id="detail-line" class="detail-line"></div>
+      <p id="game-note" class="game-note"></p>
+      <p id="pacman-stats" class="pacman-stats"></p>
+    </section>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>

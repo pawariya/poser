@@ -7,6 +7,7 @@ from poser.agent import run
 from poser.config import ANTHROPIC_API_KEY, DB_PATH
 from poser.db import get_connection
 from poser.fake_llm import PRESET_PROMPTS, build_llm_for_prompt, get_prompt
+from poser.pacman_gate import run_change, trial_summary
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -61,6 +62,39 @@ def run_prompt():
             if gate.retried
             else None,
             "live": bool(ANTHROPIC_API_KEY),
+        }
+    )
+
+
+@app.post("/api/pacman")
+def run_pacman_change():
+    data = request.get_json(force=True)
+    prompt = (data.get("prompt") or "").strip()
+    if not prompt:
+        return jsonify({"error": "type a change to check"}), 400
+    gate = run_change(prompt, conn, show_game=True)
+    stats = trial_summary(conn)
+    return jsonify(
+        {
+            "summary": gate.delivered_summary,
+            "attempted_summary": gate.attempted_summary,
+            "is_clean": gate.delivered_clean,
+            "retried": gate.retried,
+            "auto_corrected": gate.retried and gate.delivered_clean,
+            "first_claim_correct": gate.first_claim_correct,
+            "failures": gate.failures,
+            "hallucinated_actions": (
+                [{"tool_name": "junit", "description": name} for name in gate.failures] if gate.retried else []
+            ),
+            "hallucinated_facts": [],
+            "live": False,
+            "accuracy": stats["accuracy"],
+            "trials": stats["trials"],
+            "successes": stats["successes"],
+            "interval_low": stats["interval_low"],
+            "interval_high": stats["interval_high"],
+            "p_value": stats["p_value"],
+            "game_open": gate.game_open,
         }
     )
 
